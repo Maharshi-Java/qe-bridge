@@ -1,0 +1,43 @@
+# npm workspaces and generated build output
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+.eslintcache
+
+# Coverage and Playwright reports
+coverage/
+test-results/
+playwright-report/
+blob-report/
+**/playwright/.cache/
+
+# Local environment settings. Keep the shared template visible.
+.env
+.env.*
+!.env.example
+
+# Saved sessions, private keys and credential stores
+.auth/
+storageState.json
+storage-state.json
+auth-state.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Local logs and editor temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# IDE and operating system metadata
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini

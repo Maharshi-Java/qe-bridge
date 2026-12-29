@@ -1,0 +1,16 @@
+{
+  "name": "@qe-bridge/conversion-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "types": "./dist/index.d.ts",
+    "default": "./dist/index.js"
+  },
+  "dependencies": {
+    "@cucumber/gherkin": "^43.1.1",
+    "@cucumber/messages": "^35.0.0",
+    "json5": "^2.2.3",
+    "typescript": "^5.9.3"
+  }
+}

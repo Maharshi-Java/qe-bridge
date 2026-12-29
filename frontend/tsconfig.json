@@ -1,0 +1,27 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "types": [
+      "vite/client",
+      "node"
+    ],
+    "tsBuildInfoFile": "./tsconfig.tsbuildinfo"
+  },
+  "include": [
+    "src",
+    "e2e",
+    "*.config.ts"
+  ],
+  "references": [
+    {
+      "path": "../packages/conversion-core"
+    },
+    {
+      "path": "../backend"
+    }
+  ]
+}

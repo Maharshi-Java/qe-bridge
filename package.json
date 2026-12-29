@@ -1,0 +1,32 @@
+{
+  "name": "qe-bridge",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "packages/conversion-core"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "convert": "node scripts/convert.mjs",
+    "preconvert": "tsc -b packages/conversion-core"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.17.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.0",
+    "vitest": "^4.0.0"
+  },
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "3.5.1"
+    }
+  }
+}

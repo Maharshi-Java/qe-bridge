@@ -1,0 +1,16 @@
+{
+  "name": "@qe-bridge/backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@qe-bridge/conversion-core": "0.0.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
+  },
+  "scripts": {
+    "start": "tsc -b && node --env-file-if-exists=.env dist/server.js"
+  }
+}
