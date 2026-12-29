@@ -2,6 +2,7 @@
 
 Convert Karate API tests into a Playwright TypeScript project and trace each generated assertion back to its source.
 
+[![CI](https://github.com/Maharshi-Java/qe-bridge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Maharshi-Java/qe-bridge/actions/workflows/ci.yml)
 ![Node.js 24](https://img.shields.io/badge/Node.js-24-417E38)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6)
 ![React](https://img.shields.io/badge/React-20232A)

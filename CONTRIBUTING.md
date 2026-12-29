@@ -50,6 +50,21 @@ npm run test:ui --workspace @qe-bridge/frontend
 
 The UI suite uses Microsoft Edge when available at the configured Windows path. Otherwise, install the Playwright Chromium browser with `npx playwright install chromium`. Keep port 4177 free for the test server.
 
+## Continuous integration
+
+[CI runs](https://github.com/Maharshi-Java/qe-bridge/actions/workflows/ci.yml) start for pull requests targeting `main` and pushes to `main`. A topic branch without a pull request gets no automatic run. Once the workflow is on the default branch, use **Actions → CI → Run workflow** for a manual run.
+
+The [workflow](.github/workflows/ci.yml) uses two independent Ubuntu jobs. Each checks out the same revision, restores the npm download cache, installs from the lockfile and compiles the TypeScript workspaces. A new commit to the same pull request cancels its older run.
+
+| Check | What to inspect if it fails |
+| --- | --- |
+| Build, lint and Vitest | Open the first failing step. Reproduce the compiler, lint or Vitest command from the repository root. |
+| Frontend build and Playwright UI | Check Chromium installation, frontend build and preview startup before investigating a failed browser assertion. The suite rejects focused tests. |
+
+Open the PR's **Checks** tab and select the failing job. Fix the cause on the same branch and push the new commit. Confirm both jobs pass on the latest commit before merging. Enforcing required checks is a separate GitHub branch rule.
+
+Use only synthetic fixtures and mock AI transports. CI has read-only repository access, uses no Groq secret and runs workspace tests only. It neither deploys QE Bridge nor executes migrated tests.
+
 ## Review and publish a branch
 
 For a change to this guide, inspect the working copy, stage just the intended file and review the exact snapshot before committing.
